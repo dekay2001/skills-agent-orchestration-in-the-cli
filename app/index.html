@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- NOTE: fetch('./project-data.json') requires a local HTTP server.
+         Open this dashboard using the "Run Project Pulse Dashboard" launch
+         configuration in VS Code — do NOT open index.html directly as a
+         file:// URL, as the browser will block the fetch request. -->
+
+    <header>
+      <h1>Project Pulse</h1>
+    </header>
+
+    <main>
+      <!-- Card scaffold — cards with class="project-card" are rendered here by fetch() below -->
+      <template id="card-template">
+        <div class="project-card">
+          <h2 class="card-title"></h2>
+          <p class="card-owner"></p>
+          <span class="badge"></span>
+          <span class="priority-label"></span>
+          <p class="card-activity"></p>
+          <p class="card-priority"></p>
+        </div>
+      </template>
+
+      <div class="dashboard" id="dashboard">
+        <!-- Project cards are injected here by the script below -->
+      </div>
+    </main>
+
+    <noscript>
+      <p>JavaScript is required to display the project dashboard. Please enable JavaScript in your browser and reload the page.</p>
+    </noscript>
+
+    <script>
+      fetch('./project-data.json')
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Failed to load project data: ' + response.status + ' ' + response.statusText);
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          var dashboard = document.getElementById('dashboard');
+          var projects = data.projects;
+
+          if (!Array.isArray(projects) || projects.length === 0) {
+            dashboard.innerHTML = '<p class="error-message">No project data found.</p>';
+            return;
+          }
+
+          projects.forEach(function (project) {
+            var isHigh = project.priority === 'high';
+
+            var cardClasses = 'project-card' + (isHigh ? ' card--priority-high' : '');
+
+            var priorityLabelHTML = isHigh
+              ? '<span class="priority-label">&#9888; High</span>'
+              : '';
+
+            var cardHTML =
+              '<div class="' + cardClasses + '">' +
+                '<h2 class="card-title">' + escapeHTML(project.name) + '</h2>' +
+                '<p class="card-owner">Owner: ' + escapeHTML(project.owner) + '</p>' +
+                '<span class="badge badge--' + escapeHTML(project.status) + '">' + escapeHTML(project.status) + '</span>' +
+                priorityLabelHTML +
+                '<p class="card-activity">Recent: ' + escapeHTML(project.recentActivity) + '</p>' +
+                '<p class="card-priority">Priority: ' + escapeHTML(project.priority) + '</p>' +
+              '</div>';
+
+            dashboard.insertAdjacentHTML('beforeend', cardHTML);
+          });
+        })
+        .catch(function (error) {
+          var dashboard = document.getElementById('dashboard');
+          dashboard.innerHTML =
+            '<p class="error-message">Unable to load projects. ' +
+            'Make sure you are running the dashboard through the ' +
+            '"Run Project Pulse Dashboard" launch configuration. ' +
+            '(' + escapeHTML(error.message) + ')</p>';
+        });
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+    </script>
+  </body>
+</html>

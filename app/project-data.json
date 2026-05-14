@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "name": "Apollo Redesign",
+      "owner": "Sara Chen",
+      "status": "active",
+      "recentActivity": "Completed wireframes for landing page",
+      "priority": "high"
+    },
+    {
+      "name": "Data Pipeline Overhaul",
+      "owner": "Marcus Lee",
+      "status": "active",
+      "recentActivity": "Merged ETL refactor branch",
+      "priority": "medium"
+    },
+    {
+      "name": "Mobile Auth Module",
+      "owner": "Priya Patel",
+      "status": "paused",
+      "recentActivity": "Blocked on third-party SDK update",
+      "priority": "medium"
+    },
+    {
+      "name": "Legacy API Deprecation",
+      "owner": "Tom Rivera",
+      "status": "paused",
+      "recentActivity": "Awaiting sign-off from stakeholders",
+      "priority": "low"
+    },
+    {
+      "name": "Q2 Security Audit",
+      "owner": "Diana Moss",
+      "status": "active",
+      "recentActivity": "Penetration test results reviewed",
+      "priority": "high"
+    },
+    {
+      "name": "Onboarding Flow v2",
+      "owner": "James Wu",
+      "status": "complete",
+      "recentActivity": "Released to production on May 1",
+      "priority": "low"
+    },
+    {
+      "name": "Analytics Dashboard",
+      "owner": "Lena Brooks",
+      "status": "complete",
+      "recentActivity": "All acceptance tests passed",
+      "priority": "medium"
+    },
+    {
+      "name": "Infrastructure Cost Reduction",
+      "owner": "Raj Nair",
+      "status": "active",
+      "recentActivity": "Identified 30% savings in cloud spend",
+      "priority": "high"
+    }
+  ]
+}
