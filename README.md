@@ -1,5 +1,7 @@
 # Agent Orchestration in the GitHub Copilot CLI
 
+From MS Reactor Class
+
 _Use custom agents in GitHub Copilot CLI to plan, design, build, and validate a small dashboard._
 
 ## Welcome
